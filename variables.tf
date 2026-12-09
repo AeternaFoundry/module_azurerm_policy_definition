@@ -12,6 +12,11 @@ Optional:
     - metadata
     - parameters
     - policy_rule
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -24,6 +29,12 @@ EOT
     metadata            = optional(string)
     parameters          = optional(string)
     policy_rule         = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
